@@ -12,6 +12,7 @@ Static site served by GitHub Pages at https://sapapp-studio.site (see `CNAME`). 
 | `blast-ship/index.html` | Blast Ship game page |
 | `privacy.html`, `terms.html` | Blast Ship privacy policy and terms. **Keep these paths**: Blast Ship's Google Play listing links to them |
 | `app-ads.txt` | AdMob authorized sellers for all games in the AdMob account. Must stay at the site root |
+| `googlef626ad0bd79c3a15.html` | Google Search Console ownership check for the site (Google Cloud branding verification of the Play Games sign-in). Must stay at the site root: Google re-checks it |
 
 ## Adding a game
 
