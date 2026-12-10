@@ -397,3 +397,9 @@ section { position: relative; z-index: 1; }
   .doc-body { padding-left: 0; }
   .games-grid { grid-template-columns: 1fr; }
 }
+
+/* ─── Home button on phones (the .nav-links menu is hidden there) ─────── */
+.nav-home { display: none; }
+@media (max-width: 540px) {
+  .nav-home { display: flex; }
+}

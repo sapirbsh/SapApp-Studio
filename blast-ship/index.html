@@ -510,8 +510,25 @@
       footer { padding: 32px 20px; }
     }
 
+    /* Home button on phones, where the menu is hidden */
+    .nav-home {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border: 1px solid rgba(0,229,255,0.35);
+      border-radius: 8px;
+    }
+
     @media (max-width: 480px) {
       .nav-links { display: none; }
+      .nav-home { display: flex; }
       .hero-badges { flex-direction: column; align-items: center; }
     }
   </style>
@@ -525,12 +542,16 @@
       <span class="nav-logo-text">SapApp Studio</span>
     </a>
     <ul class="nav-links">
-      <li><a href="../">Studio</a></li>
+      <li><a href="../">Home</a></li>
       <li><a href="#home">Blast Ship</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#privacy">Privacy</a></li>
-      <li><a href="../terms.html">Terms & Conditions</a></li>
+      <li><a href="../terms.html">Terms of Service</a></li>
     </ul>
+    <a class="nav-home" href="../">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Home
+    </a>
   </nav>
 
   <!-- ═══ HERO ══════════════════════════════════════════════════════════════ -->
@@ -628,7 +649,7 @@
           <div class="feature-icon">⚡</div>
           <h3>DYNAMIC ABILITIES</h3>
           <p>
-            Choose from 9 unique commanders — each with a game-changing ability.
+            Choose from 11 unique commanders — each with a game-changing ability.
             Fire a barrage, deploy an EMP, call in a napalm strike, or cloak your entire fleet.
           </p>
         </div>
