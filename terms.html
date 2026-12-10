@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms & Conditions — Blast Ship</title>
+  <title>Terms of Service — Blast Ship</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -100,6 +100,7 @@
     }
 
     .nav-back:hover { color: var(--cyan); border-color: rgba(0,229,255,0.4); }
+
     .nav-back svg { transition: transform 0.2s; }
     .nav-back:hover svg { transform: translateX(-3px); }
 
@@ -163,6 +164,12 @@
       flex-wrap: wrap;
     }
 
+    .page-hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* ─── Layout ──────────────────────────────────────────────────────── */
     .layout {
       position: relative;
@@ -181,7 +188,7 @@
       .toc { display: none; }
     }
 
-    /* ─── Table of contents ─────────────────────────── */
+    /* ─── Table of contents (sticky sidebar) ─────────────────────────── */
     .toc {
       position: sticky;
       top: 88px;
@@ -198,7 +205,12 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .toc ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .toc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
     .toc a {
       display: block;
@@ -208,7 +220,7 @@
       padding: 7px 12px;
       border-radius: 7px;
       border-left: 2px solid transparent;
-      transition: all 0.18s;
+      transition: color 0.18s, background 0.18s, border-color 0.18s;
       line-height: 1.4;
     }
 
@@ -219,8 +231,15 @@
     }
 
     /* ─── Document ────────────────────────────────────────────────────── */
+    .doc {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ─── Section block ───────────────────────────────────────────────── */
     .doc-section {
-      padding: 36px 0;
+      padding: 36px 0 36px;
       border-bottom: 1px solid rgba(0,229,255,0.08);
     }
 
@@ -246,6 +265,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      letter-spacing: 0;
     }
 
     .doc-section h2 {
@@ -257,8 +277,9 @@
       text-transform: uppercase;
     }
 
+    /* ─── Text content ────────────────────────────────────────────────── */
     .doc-body {
-      padding-left: 42px;
+      padding-left: 42px;   /* aligns with text after the number badge */
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -270,25 +291,72 @@
       color: var(--text);
     }
 
-    .doc-body ul {
+    .doc-body p.muted {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .doc-body h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .doc-body ul, .doc-body ol {
       padding-left: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .doc-body li { font-size: 14px; line-height: 1.75; color: var(--text); }
-    .doc-body li::marker { color: var(--cyan); }
+    .doc-body li {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .doc-body li::marker {
+      color: var(--cyan);
+    }
 
     .doc-body a {
       color: var(--cyan);
       text-decoration: none;
       border-bottom: 1px solid rgba(0,229,255,0.30);
-      transition: all 0.18s;
+      transition: border-color 0.18s, color 0.18s;
     }
 
-    .doc-body a:hover { color: #fff; border-color: rgba(0,229,255,0.8); }
+    .doc-body a:hover {
+      color: #fff;
+      border-color: rgba(0,229,255,0.8);
+    }
 
+    .doc-body strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Inline highlight chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Info / warning callout box */
     .callout {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -297,10 +365,72 @@
       padding: 16px 20px;
       font-size: 13.5px;
       line-height: 1.75;
-      color: var(--text);
+      color: var(--text-muted);
     }
 
+    .callout.warn {
+      border-left-color: #ffd700;
+    }
+
+    .callout strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Contact card */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(0,229,255,0.45);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-text strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-text span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .contact-text a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .contact-text a:hover { text-decoration: underline; }
+
+    /* ─── Footer ──────────────────────────────────────────────────────── */
     footer {
+      position: relative;
+      z-index: 1;
       padding: 36px 40px;
       border-top: 1px solid var(--border);
       background: rgba(5,13,21,0.95);
@@ -310,153 +440,325 @@
       max-width: 1080px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .footer-copy { font-size: 12px; color: var(--text-muted); opacity: 0.65; }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ─── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 540px) {
+      nav { padding: 0 16px; }
+      .page-hero { padding: 52px 16px 40px; }
+      .layout { padding: 40px 16px 80px; }
+      .doc-body { padding-left: 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
   <nav>
-    <a class="nav-logo" href="index.html">
-      <span class="nav-logo-text">SapApp Studio</span>
-    </a>
-    <a class="nav-back" href="index.html">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-      Back to Home
+    <div class="nav-logo">
+      <img src="logo.png" alt="SapApp-Studio" onerror="this.style.display='none'" />
+      <span class="nav-logo-text">SapApp-Studio</span>
+    </div>
+    <a class="nav-back" href="mailto:support@sapapp-studio.site">
+      Contact Support
     </a>
   </nav>
 
+  <!-- ═══ PAGE HERO ══════════════════════════════════════════════════════ -->
   <div class="page-hero">
-    <div class="page-hero-label">Service Agreement</div>
-    <h1>TERMS & CONDITIONS</h1>
+    <div class="page-hero-label">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A8 8 0 0 1 4.07 11H5a1 1 0 0 1 0 2H4.07A8 8 0 0 1 11 4.07V5a1 1 0 0 1 2 0v-.93A8 8 0 0 1 19.93 11H19a1 1 0 0 1 0-2h.93A8 8 0 0 1 13 16.93z"/></svg>
+      Legal Document
+    </div>
+    <h1>TERMS OF SERVICE</h1>
     <div class="page-hero-meta">
-      <span>Last updated: 2026-04-04</span>
-      <span>Blast Ship — SapApp Studio</span>
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Effective and last updated: 10 December 2026
+      </span>
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Blast Ship (Android) by SapApp-Studio
+      </span>
     </div>
   </div>
 
+  <!-- ═══ MAIN LAYOUT ════════════════════════════════════════════════════ -->
   <div class="layout">
+
+    <!-- ── Sidebar TOC ── -->
     <aside class="toc">
       <div class="toc-title">Contents</div>
       <ul>
-        <li><a href="#s1">1. Acceptance</a></li>
-        <li><a href="#s2">2. Intellectual Property</a></li>
-        <li><a href="#s3">3. Data & Security</a></li>
-        <li><a href="#s4">4. Third-Party Services</a></li>
-        <li><a href="#s5">5. Connectivity & Billing</a></li>
-        <li><a href="#s6">6. AI Technologies</a></li>
-        <li><a href="#s7">7. Updates & Termination</a></li>
-        <li><a href="#s8">8. Contact Us</a></li>
+        <li><a href="#agreement">1. Agreement</a></li>
+        <li><a href="#eligibility">2. Eligibility &amp; Your Account</a></li>
+        <li><a href="#license">3. License &amp; Intellectual Property</a></li>
+        <li><a href="#virtual-items">4. Virtual Currency &amp; Items</a></li>
+        <li><a href="#purchases">5. Purchases &amp; the Pro Pass</a></li>
+        <li><a href="#ads">6. Rewarded Ads</a></li>
+        <li><a href="#fair-play">7. Fair Play &amp; Conduct</a></li>
+        <li><a href="#service">8. The Online Service &amp; Changes</a></li>
+        <li><a href="#termination">9. Account Deletion &amp; Termination</a></li>
+        <li><a href="#third-parties">10. Third-Party Services</a></li>
+        <li><a href="#liability">11. Disclaimers &amp; Liability</a></li>
+        <li><a href="#law">12. Governing Law</a></li>
+        <li><a href="#changes">13. Changes to These Terms</a></li>
+        <li><a href="#contact">14. Contact Us</a></li>
       </ul>
     </aside>
 
+    <!-- ── Document body ── -->
     <main class="doc">
-      <section class="doc-section" id="s1">
+
+      <!-- 1 -->
+      <div class="doc-section" id="agreement">
         <div class="doc-section-header">
           <div class="section-number">1</div>
-          <h2>Acceptance of Terms</h2>
+          <h2>Agreement</h2>
         </div>
         <div class="doc-body">
-          <p>These terms and conditions apply to the Blast Ship app (hereby referred to as "Application") for mobile devices that was created by <strong>Sapir Zelinsky</strong> (hereby referred to as "Service Provider") as a Free service.</p>
-          <p>Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="s2">
-        <div class="doc-section-header">
-          <div class="section-number">2</div>
-          <h2>Intellectual Property</h2>
-        </div>
-        <div class="doc-body">
-          <p>Unauthorized copying, modification of the Application, any part of the Application, or our trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted.</p>
-          <p>All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="s3">
-        <div class="doc-section-header">
-          <div class="section-number">3</div>
-          <h2>Data & Security</h2>
-        </div>
-        <div class="doc-body">
-          <p>The Application stores and processes personal data that you have provided to the Service Provider in order to provide the Service. It is your responsibility to maintain the security of your phone and access to the Application.</p>
+          <p>These Terms of Service ("Terms") are an agreement between you and <strong>Sapir Zelinsky (SapApp-Studio), Petah Tikva, Israel</strong> ("we", "us") about <strong>Blast Ship</strong>, our turn-based naval battle game for Android (Google Play package <span class="chip">com.sapapp.blastship</span>), including its online services (the "Game").</p>
+          <p>By installing, accessing or playing the Game you accept these Terms. If you don't agree, please don't use the Game. Our <a href="privacy.html">Privacy Policy</a> explains how we handle your personal data and forms part of these Terms.</p>
           <div class="callout">
-            <strong>Warning:</strong> The Service Provider strongly advises against jailbreaking or rooting your phone. Such actions could expose your device to malware, compromise security features, and result in the Application not functioning correctly.
+            <strong>In short:</strong> play fair, keep your account safe, and remember that coins, diamonds, heroes, skins and other in-game items have no real-world value. Payments go through Google Play. The <strong>Pro Pass is a one-time purchase, not a subscription</strong>, and it lasts until the end of the current pass period shown in the app. You can delete your account at any time in <strong>Settings &gt; Delete Account</strong>.
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="doc-section" id="s4">
+      <!-- 2 -->
+      <div class="doc-section" id="eligibility">
+        <div class="doc-section-header">
+          <div class="section-number">2</div>
+          <h2>Eligibility &amp; Your Account</h2>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li><strong>Age.</strong> The Game is intended for players aged <strong>13 and over</strong> (or the higher minimum age that applies in your country). If you are under the age of majority where you live, you may use the Game only with the permission of a parent or guardian, who accepts these Terms on your behalf and is responsible for purchases made on your account.</li>
+            <li><strong>Your account.</strong> You sign in with an email address and password or with Google Sign-In. Keep your sign-in details private; you are responsible for activity on your account. Tell us promptly at <a href="mailto:support@sapapp-studio.site">support@sapapp-studio.site</a> if you think someone else has accessed it.</li>
+            <li><strong>Usernames.</strong> Your username is visible to other players. Don't choose a name that is offensive, hateful, sexual, impersonates someone else, or infringes anyone's rights. We may change or remove a username that breaks these rules.</li>
+            <li>Accounts are personal. Don't sell, share, transfer or buy accounts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="doc-section" id="license">
+        <div class="doc-section-header">
+          <div class="section-number">3</div>
+          <h2>License &amp; Intellectual Property</h2>
+        </div>
+        <div class="doc-body">
+          <p>We grant you a personal, limited, non-exclusive, non-transferable and revocable license to install and play the Game on your devices for your own non-commercial entertainment, subject to these Terms.</p>
+          <p>The Game and everything in it (software, artwork, characters, heroes, ship skins, music, text, logos and trademarks) belong to us or our licensors. You may not copy, modify, translate, distribute, sell or rent the Game or any part of it; decompile, reverse engineer or try to extract its source code, except where the law expressly allows it; or create derivative works from it.</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="doc-section" id="virtual-items">
         <div class="doc-section-header">
           <div class="section-number">4</div>
+          <h2>Virtual Currency &amp; Items</h2>
+        </div>
+        <div class="doc-body">
+          <p>The Game includes virtual currencies and items, such as <strong>coins, diamonds, spin tickets, heroes, ship skins, crates and Pass rewards</strong> ("Virtual Items").</p>
+          <ul>
+            <li>Virtual Items are licensed to you for use in the Game only. They are <strong>not</strong> your property and have no monetary value. They cannot be exchanged for real money or anything of value, and they cannot be sold, traded or transferred to another account.</li>
+            <li>To keep the Game fair and balanced, we may change the prices, availability, abilities or effects of Virtual Items, for example by rebalancing a hero's ability. We will not take away Virtual Items you paid for, except as described in these Terms (for example after a refund, chargeback or a breach of the Fair Play rules).</li>
+            <li>Rewards from the Lucky Spin, gift draws and similar features are random. The odds are shown in the Game where they apply.</li>
+            <li>If you receive a hero or skin you already own, you get the in-game compensation shown in the Game instead.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="doc-section" id="purchases">
+        <div class="doc-section-header">
+          <div class="section-number">5</div>
+          <h2>Purchases &amp; the Pro Pass</h2>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li><strong>Payments.</strong> All real-money purchases (for example diamond packs and the Pro Pass) are processed by <strong>Google Play</strong> under its own terms. Prices are shown in the Game and in Google Play before you confirm. We never receive your card or bank details.</li>
+            <li><strong>Delivery.</strong> Purchased items are delivered to the account that is signed in when you buy. If a purchase doesn't arrive, use <strong>Restore purchases</strong> in the store or contact us with your order ID.</li>
+            <li><strong>Pro Pass.</strong> The Pro Pass is a <strong>one-time purchase, not a subscription</strong>, and it never renews automatically. It unlocks the Pro reward track and the Pass perks of the <strong>current pass period only</strong>. That period ends on the date shown in the Game before you buy ("Valid until …"). A new pass period starts on a fixed day each month, and its Pro track needs a new Pro Pass purchase. Unclaimed rewards of an ended pass are no longer available.</li>
+            <li><strong>Pass content.</strong> The missions and rewards of each pass period are set for that period and may differ from month to month. The rewards shown in the Game for a pass are the ones you can earn in it.</li>
+            <li><strong>Refunds.</strong> Refund requests are handled by Google Play under the <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play refund policy</a>. If a purchase is refunded or charged back, we may remove the Virtual Items or benefits it granted. Nothing in these Terms limits any right to a refund you have under the consumer law of your country.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="doc-section" id="ads">
+        <div class="doc-section-header">
+          <div class="section-number">6</div>
+          <h2>Rewarded Ads</h2>
+        </div>
+        <div class="doc-body">
+          <p>The Game offers optional rewarded ads served by Google AdMob. Watching an ad is always your choice. A reward is granted only after the ad has finished, and daily limits apply. Ads may not always be available. How ads use your data, and your consent choices, are explained in our <a href="privacy.html#ads-consent">Privacy Policy</a>.</p>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="doc-section" id="fair-play">
+        <div class="doc-section-header">
+          <div class="section-number">7</div>
+          <h2>Fair Play &amp; Conduct</h2>
+        </div>
+        <div class="doc-body">
+          <p>Blast Ship is a competitive game. To keep it fair for everyone, you agree <strong>not</strong> to:</p>
+          <ul>
+            <li>use cheats, hacks, bots, modified versions of the Game or any unauthorised software that interacts with it;</li>
+            <li>exploit bugs or errors, or fail to report them; manipulate match results; or create or use multiple accounts to farm rewards;</li>
+            <li>tamper with our servers, purchases or rewards, or try to access other players' accounts or data;</li>
+            <li>harass, threaten or abuse other players, or use offensive usernames;</li>
+            <li>repeatedly abandon matches or let turns time out on purpose. Automated checks may withhold match rewards, and five turn timeouts in one day suspend an account for 24 hours.</li>
+          </ul>
+          <p>If you break these rules we may, depending on how serious the breach is, warn you, withhold or remove rewards and Virtual Items obtained unfairly, reset progress, or suspend or permanently ban the account. If you think a decision about your account is wrong, contact us and a person will review it.</p>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doc-section" id="service">
+        <div class="doc-section-header">
+          <div class="section-number">8</div>
+          <h2>The Online Service &amp; Changes</h2>
+        </div>
+        <div class="doc-body">
+          <ul>
+            <li>The Game needs an internet connection. Mobile data charges from your network provider are your responsibility.</li>
+            <li>We work to keep the Game running, but we don't promise it will always be available, uninterrupted or error-free. We may pause it for maintenance, and we may require you to install an update to keep playing.</li>
+            <li>We may change, add or remove features, game modes, events and content. If we ever decide to shut the Game down, we will announce it in the Game in advance where reasonably possible.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="doc-section" id="termination">
+        <div class="doc-section-header">
+          <div class="section-number">9</div>
+          <h2>Account Deletion &amp; Termination</h2>
+        </div>
+        <div class="doc-body">
+          <p>You can stop using the Game at any time and delete your account in <strong>Settings &gt; Delete Account</strong> (see <a href="privacy.html#account-deletion">Account &amp; Data Deletion</a>). Deleting your account permanently removes your progress and Virtual Items. They can't be restored, and unused Virtual Items are not refunded unless the law requires it.</p>
+          <p>We may suspend or end your access to the Game if you seriously or repeatedly break these Terms, or where the law requires us to. When your access ends, the license in these Terms ends too.</p>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="doc-section" id="third-parties">
+        <div class="doc-section-header">
+          <div class="section-number">10</div>
           <h2>Third-Party Services</h2>
         </div>
         <div class="doc-body">
-          <p>The Application utilizes third-party services that have their own Terms and Conditions. Links to these providers:</p>
+          <p>The Game uses services provided by third parties, which have their own terms:</p>
           <ul>
-            <li><a href="https://play.google.com/about/play-terms/" target="_blank">Google Play Services</a></li>
-            <li><a href="https://developers.google.com/admob/terms" target="_blank">AdMob</a></li>
-            <li><a href="https://firebase.google.com/terms/analytics" target="_blank">Google Analytics for Firebase</a></li>
-            <li><a href="https://firebase.google.com/terms/crashlytics" target="_blank">Firebase Crashlytics</a></li>
+            <li><strong>Google Play</strong> (downloads, payments and refunds): <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms of Service</a></li>
+            <li><strong>Google Sign-In, Google Play Games Services and Firebase</strong> (accounts, achievements, game servers): <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google Terms of Service</a></li>
+            <li><strong>Google AdMob</strong> (rewarded ads): <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses information from ads</a></li>
           </ul>
         </div>
-      </section>
+      </div>
 
-      <section class="doc-section" id="s5">
+      <!-- 11 -->
+      <div class="doc-section" id="liability">
         <div class="doc-section-header">
-          <div class="section-number">5</div>
-          <h2>Connectivity & Billing</h2>
+          <div class="section-number">11</div>
+          <h2>Disclaimers &amp; Liability</h2>
         </div>
         <div class="doc-body">
-          <p>Some functions of the Application require an active internet connection. The Service Provider cannot be held responsible if the Application does not function at full capacity due to lack of access to Wi-Fi or data allowance exhaustion.</p>
-          <p>By using the application, you accept responsibility for any charges incurred from your mobile network provider, including roaming data charges.</p>
+          <p>The Game is provided "as is" and "as available". To the fullest extent permitted by law, we make no warranties beyond those that cannot be excluded by law, and we are not liable for indirect or consequential losses, for loss of Virtual Items or progress caused by events outside our reasonable control, or for problems caused by your device, network or third-party services.</p>
+          <p>Nothing in these Terms excludes or limits any liability that cannot be excluded or limited by law, or any rights you have as a consumer under the mandatory laws of the country where you live.</p>
         </div>
-      </section>
+      </div>
 
-      <section class="doc-section" id="s6">
+      <!-- 12 -->
+      <div class="doc-section" id="law">
         <div class="doc-section-header">
-          <div class="section-number">6</div>
-          <h2>AI Technologies</h2>
+          <div class="section-number">12</div>
+          <h2>Governing Law</h2>
         </div>
         <div class="doc-body">
-          <p>The Application incorporates <strong>Artificial Intelligence (AI)</strong> technologies to provide certain features. By using the Application, you acknowledge and agree that AI may be used to process data and deliver functionalities designed to benefit the user experience.</p>
+          <p>These Terms are governed by the laws of the State of Israel, and disputes will be heard by the competent courts in Israel. If you are a consumer living in another country, you also keep the protection of the mandatory consumer laws of that country and may bring a claim in its courts where that law allows.</p>
         </div>
-      </section>
+      </div>
 
-      <section class="doc-section" id="s7">
+      <!-- 13 -->
+      <div class="doc-section" id="changes">
         <div class="doc-section-header">
-          <div class="section-number">7</div>
-          <h2>Updates & Termination</h2>
+          <div class="section-number">13</div>
+          <h2>Changes to These Terms</h2>
         </div>
         <div class="doc-body">
-          <p>The Service Provider may update the application at some point. You will need to download updates to continue using the service. The Service Provider may also terminate the use of the application at any time without notice.</p>
-          <p>Upon termination, all licenses granted to you will end, and you must cease using the application and delete it from your device.</p>
+          <p>We may update these Terms, for example when we add features or when the law changes. We will publish the new version on this page with a new date, and we will tell you in the Game about important changes before they take effect. If you keep playing after that, the updated Terms apply.</p>
         </div>
-      </section>
+      </div>
 
-      <section class="doc-section" id="s8">
+      <!-- 14 -->
+      <div class="doc-section" id="contact">
         <div class="doc-section-header">
-          <div class="section-number">8</div>
+          <div class="section-number">14</div>
           <h2>Contact Us</h2>
         </div>
         <div class="doc-body">
-          <div class="callout">
-            If you have any questions or suggestions, contact us at: <br/>
-            <a href="mailto:support@sapapp-studio.site">support@sapapp-studio.site</a>
+          <p>Questions about these Terms or a purchase? Contact us:</p>
+
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div class="contact-text">
+              <strong>Support</strong>
+              <span><a href="mailto:support@sapapp-studio.site">support@sapapp-studio.site</a></span>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">🏢</div>
+            <div class="contact-text">
+              <strong>Developer</strong>
+              <span>Sapir Zelinsky (SapApp-Studio), Petah Tikva, Israel. Publisher of Blast Ship (com.sapapp.blastship)</span>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+
     </main>
   </div>
 
+  <!-- ═══ FOOTER ═════════════════════════════════════════════════════════ -->
   <footer>
     <div class="footer-inner">
-      <p class="footer-copy">© 2024 SapApp Studio. All rights reserved.</p>
+      <p class="footer-copy">© 2026 SapApp-Studio. All rights reserved.</p>
+      <nav class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html#account-deletion">Delete Your Account</a>
+        <a href="mailto:support@sapapp-studio.site">Support</a>
+      </nav>
     </div>
   </footer>
 
